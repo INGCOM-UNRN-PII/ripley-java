@@ -1,0 +1,40 @@
+[project]
+name = "ripley-java"
+version = "0.1.0"
+description = "Herramienta y satélites pedagógicos para Java (ripley-java, daedalus-java, hal-java, spunkmeyer-java, motoko-java, bishop-java)"
+readme = "README.md"
+license = {text = "GPL-3.0-only"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Cátedra Programación", email = "ingcom@unrn.edu.ar"},
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "yutani @ git+https://github.com/INGCOM-UNRN/yutani@cf49348fae40d264006fe07dee2cc9e88dd9c934",
+]
+
+[project.scripts]
+ripley-java = "ripley_java.cli:app_ripley"
+daedalus-java = "ripley_java.cli:app_daedalus"
+hal-java = "ripley_java.cli:app_hal"
+spunkmeyer-java = "ripley_java.cli:app_spunkmeyer"
+motoko-java = "ripley_java.cli:app_motoko"
+bishop-java = "ripley_java.cli:app_bishop"
+
+[project.entry-points."ripley.plugins"]
+java = "ripley_java.cli:ejecutar_suite"
+
+[project.urls]
+Homepage = "https://github.com/INGCOM-UNRN/ripley-java"
+Repository = "https://github.com/INGCOM-UNRN/ripley-java"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ripley_java"]
