@@ -315,10 +315,46 @@ def traducir_stacktrace_java(texto: str) -> list[dict[str, Any]]:
     return []
 
 
+def analizar_checkstyle_java(ruta: Path) -> list[dict[str, Any]]:
+    """Ejecuta checkstyle (si está en PATH) con estilo Google/Sun y traduce avisos a Yutani."""
+    cs_bin = shutil.which("checkstyle")
+    if not cs_bin:
+        return []
+    archivos = _archivos_java(ruta)
+    if not archivos:
+        return []
+    proc = subprocess.run(
+        [cs_bin, "-c", "/sun_checks.xml", *[str(a) for a in archivos]],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    hallazgos: list[dict[str, Any]] = []
+    for ln in (proc.stdout or "").splitlines():
+        m = re.match(r"^\[(?:WARN|ERROR)\]\s+(.+?\.java):(\d+):(?:(\d+):)?\s*(.+?)\s*\[([^\]]+)\]$", ln)
+        if m:
+            regla = m.group(5)
+            hallazgos.append(
+                hallazgo(
+                    "gaff-java",
+                    f"CJA-{regla}",
+                    "estilo",
+                    "advertencia",
+                    f"Checkstyle ({regla}): {m.group(4)}",
+                    archivo=m.group(1),
+                    linea=max(1, int(m.group(2))),
+                    columna=int(m.group(3)) if m.group(3) else None,
+                    sugerencia="Ajustá el formato o convención Java según las reglas de estilo.",
+                )
+            )
+    return hallazgos
+
+
 def ejecutar_suite(ruta: Path) -> list[dict[str, Any]]:
     """Orquesta la verificación completa de ripley-java sobre archivo o carpeta."""
     hallazgos = analizar_compilacion_java(ruta)
     hallazgos.extend(analizar_complejidad_java(ruta))
     hallazgos.extend(analizar_encapsulamiento_java(ruta))
     hallazgos.extend(analizar_contratos_java(ruta))
+    hallazgos.extend(analizar_checkstyle_java(ruta))
     return hallazgos
