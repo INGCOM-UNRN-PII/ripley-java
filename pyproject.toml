@@ -26,8 +26,8 @@ bishop-java = "ripley_java.cli:app_bishop"
 java = "ripley_java.cli:ejecutar_suite"
 
 [project.urls]
-Homepage = "https://github.com/INGCOM-UNRN/ripley-java"
-Repository = "https://github.com/INGCOM-UNRN/ripley-java"
+Homepage = "https://github.com/INGCOM-UNRN-PII/ripley-java"
+Repository = "https://github.com/INGCOM-UNRN-PII/ripley-java"
 
 [build-system]
 requires = ["hatchling"]
