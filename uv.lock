@@ -225,7 +225,7 @@ wheels = [
 
 [[package]]
 name = "ripley-java"
-version = "0.1.0"
+version = "2027-A.0"
 source = { editable = "." }
 dependencies = [
     { name = "rich" },

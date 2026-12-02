@@ -1,6 +1,6 @@
 [project]
 name = "ripley-java"
-version = "0.1.0"
+version = "2027-A.0"
 description = "Herramienta y satélites pedagógicos para Java (ripley-java, daedalus-java, hal-java, spunkmeyer-java, motoko-java, bishop-java)"
 readme = "README.md"
 license = {text = "GPL-3.0-only"}
